@@ -1,5 +1,10 @@
 # Implementação de uma Pilha de Inteiros (TAD Pilha)
 
+## Grupo nº 20: Integrantes:
+- Cesário Capingala
+- Denadi Houenagnon
+- Geraldo Fumanhi
+
 ## 1. Descrição do Projeto
 
 Este projeto consiste na implementação de um **Tipo Abstrato de Dados (TAD) Pilha**, utilizando a linguagem de programação C e uma estrutura de dados baseada numa lista simplesmente ligada.
