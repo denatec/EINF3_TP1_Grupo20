@@ -1,122 +1,104 @@
-# 🎮 Jogo do Bum
+# Implementação de uma Pilha de Inteiros (TAD Pilha)
 
-## Grupo nº 20: Integrantes:
-- Cesário Capingala
-- Denadi Houenagnon
-- Geraldo Fumanhi
+## 1. Descrição do Projeto
 
-## 📌 Sobre o projeto
+Este projeto consiste na implementação de um **Tipo Abstrato de Dados (TAD) Pilha**, utilizando a linguagem de programação C e uma estrutura de dados baseada numa lista simplesmente ligada.
 
-O **Jogo do Bum** é um jogo desenvolvido na linguagem de programação C, baseado na lógica do conhecido jogo de eliminação em círculo.
+Uma pilha é uma estrutura de dados linear que segue o princípio **LIFO (Last In, First Out)**, ou seja, o último elemento a entrar é o primeiro a sair.
 
-O jogo permite registar vários jogadores e realizar uma contagem sequencial. Quando a contagem termina, o jogador correspondente ao número escolhido é eliminado com o famoso **"BUM!"**.
+O objetivo deste exercício é desenvolver uma implementação dinâmica de uma pilha de números inteiros, permitindo realizar operações de inserção, remoção, consulta e gestão dos elementos armazenados.
 
-O processo repete-se até restar apenas um jogador, que será declarado vencedor.
+## 2. Objetivos
 
-O principal objetivo deste projeto é aplicar conceitos fundamentais da linguagem C, especialmente estruturas de dados dinâmicas e listas duplamente ligadas circulares.
+- Compreender o funcionamento de uma estrutura de dados do tipo pilha.
+- Implementar uma lista simplesmente ligada.
+- Aplicar o conceito de Tipo Abstrato de Dados (TAD).
+- Separar a interface, a implementação e o programa principal.
+- Trabalhar com alocação e libertação dinâmica de memória.
+- Implementar operações eficientes de consulta do valor mínimo e máximo.
 
-## 🚀 Funcionalidades
+## 3. Funcionalidades
 
-- **Registo de jogadores:** permite adicionar jogadores à lista.
-- **Inserção flexível:** possibilidade de inserir jogadores no início ou no fim da lista.
-- **Visualização de jogadores:** apresenta os jogadores na ordem de registo ou na ordem inversa.
-- **Contagem circular:** percorre os jogadores de acordo com o número introduzido.
-- **Eliminação de jogadores:** elimina automaticamente o jogador selecionado pela contagem.
-- **Alternância de sentido:** o sentido do jogo muda após cada eliminação, alternando entre horário e anti-horário.
-- **Visualização dos jogadores restantes:** apresenta os jogadores que continuam no jogo.
-- **Determinação do vencedor:** o último jogador que permanecer na lista é declarado vencedor.
-- **Interrupção do jogo:** permite interromper uma partida e regressar ao menu principal.
+A implementação disponibiliza as seguintes operações:
 
-## 🛠️ Tecnologias utilizadas
+| Operação | Descrição |
+|---|---|
+| `inicializar()` | Cria e inicializa uma nova pilha. |
+| `push()` | Insere um elemento no topo da pilha. |
+| `pop()` | Remove o elemento do topo da pilha. |
+| `pop_n()` | Remove um determinado número de elementos do topo. |
+| `imprimir()` | Apresenta os elementos da pilha sem os remover. |
+| `minimo()` | Consulta o menor elemento da pilha em O(1). |
+| `maximo()` | Consulta o maior elemento da pilha em O(1). |
+| `destruir()` | Liberta a memória ocupada pela pilha. |
 
-- Linguagem C
-- Biblioteca `stdio.h`
-- Biblioteca `stdlib.h`
-- Biblioteca `string.h`
-- Biblioteca `windows.h`
+## 4. Estrutura do Projeto
 
-## 🧠 Estrutura de dados
-
-O projeto utiliza uma **lista duplamente ligada circular**.
-
-Cada jogador é representado por um nó que contém:
-
-- O nome do jogador.
-- Um ponteiro para o próximo jogador (`prox`).
-- Um ponteiro para o jogador anterior (`ant`).
-
-A estrutura circular permite percorrer os jogadores continuamente, sem encontrar um fim ou início fixo durante a contagem.
-
-Representação simplificada:
+O projeto encontra-se organizado da seguinte forma:
 
 ```text
-       ┌──────────────────────────────┐
-       ↓                              │
-   Jogador 1 ⇄ Jogador 2 ⇄ Jogador 3
-       ↑                              │
-       └──────────────────────────────┘
+EINF1_TP1_Grupo20/
+│
+├── pilha.h       # Interface do TAD Pilha
+├── pilha.c       # Implementação das operações da pilha
+├── main.c        # Programa principal e testes
+└── README.md     # Documentação do projeto
 ```
 
-## 🎯 Como funciona o jogo?
+## 5. Tecnologias Utilizadas
 
-1. O utilizador regista os jogadores.
-2. Escolhe a posição de inserção dos jogadores.
-3. Inicia o jogo.
-4. Introduz um número para determinar a contagem.
-5. A contagem percorre os jogadores conforme o sentido atual.
-6. O jogador em que a contagem termina é eliminado.
-7. O sentido da contagem é invertido.
-8. O processo repete-se até restar apenas um jogador.
-9. O último jogador é apresentado como vencedor.
+- **Linguagem:** C
+- **Estrutura de dados:** Lista simplesmente ligada
+- **Compilador:** GCC
+- **Gestão de memória:** Alocação dinâmica com `malloc()` e libertação com `free()`.
 
-## ⚙️ Compilação e execução
+## 6. Compilação
 
-O projeto foi desenvolvido para ambiente Windows, utilizando funcionalidades como `system("cls")` e `Sleep()`.
+Para compilar o projeto, é necessário ter o compilador GCC instalado.
 
-Se estiveres a utilizar o GCC, podes compilar o projeto através do terminal:
+No terminal, dentro da pasta do projeto, executar:
 
 ```bash
-gcc main.c funtion-utils.c -o jogo_bum
+gcc -Wall -Wextra -Werror main.c pilha.c -o programa
 ```
 
-Substitui `funtion-utils.c` pelo nome dos ficheiros que contêm as funções do projeto.
+## 7. Execução
 
-Para executar:
+Depois de compilar, executar o programa através do seguinte comando:
 
 ```bash
-./jogo_bum
+./programa
 ```
 
-No Windows, também podes executar:
+No Windows, caso esteja a utilizar o GCC através do MinGW:
 
 ```bash
-jogo_bum.exe
+programa.exe
 ```
 
-## 📚 Conceitos aplicados
+## 8. Complexidade das Operações
 
-Durante o desenvolvimento deste projeto foram trabalhados os seguintes conceitos:
+| Operação | Complexidade |
+|---|---|
+| Inicialização | O(1) |
+| Inserção (`push`) | O(1) |
+| Remoção (`pop`) | O(1) |
+| Remoção de N elementos (`pop_n`) | O(n) |
+| Impressão | O(n) |
+| Consulta do mínimo | O(1) |
+| Consulta do máximo | O(1) |
+| Destruição | O(n) |
 
-- Estruturas (`struct`) em C.
-- Ponteiros.
-- Alocação dinâmica de memória (`malloc` e `free`).
-- Listas duplamente ligadas circulares.
-- Passagem de parâmetros por referência através de ponteiros.
-- Funções e modularização.
-- Estruturas de decisão (`switch` e `if`).
-- Estruturas de repetição (`while`, `for` e `do while`).
-- Manipulação de strings.
-- Gestão e eliminação de nós de uma lista.
+As operações de consulta do mínimo e máximo são realizadas em tempo constante, graças ao armazenamento dos valores mínimo e máximo acumulados durante as operações de inserção.
 
-## 👨‍💻 Objetivo académico
+## 9. Testes
 
-Este projeto foi desenvolvido com o propósito de consolidar conhecimentos de programação em C e compreender, na prática, o funcionamento das estruturas de dados dinâmicas.
+O ficheiro `main.c` contém o programa de teste responsável por demonstrar o funcionamento das operações disponibilizadas pelo TAD Pilha.
 
-Mais do que criar um jogo, o projeto procura demonstrar a aplicação de ponteiros, listas ligadas, alocação dinâmica de memória e manipulação de estruturas de dados.
+São testadas as operações de inicialização, inserção, remoção de elementos, remoção de vários elementos, impressão, consulta do mínimo e máximo e destruição da pilha.
 
----
+## 10. Conclusão
 
-**Projeto:** Jogo do Bum  
-**Linguagem:** C  
-**Tipo:** Projeto académico  
-**Plataforma:** Windows
+A realização deste exercício permite consolidar conhecimentos sobre estruturas de dados dinâmicas, listas simplesmente ligadas, ponteiros e gestão de memória em C.
+
+A implementação do TAD Pilha demonstra a importância da abstração de dados e da organização modular do código, permitindo separar a utilização da estrutura da sua implementação interna.

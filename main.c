@@ -1,115 +1,32 @@
-#include "header.h"
+#include "pilha.h"
 
-void caso1(jogador **jogo)
+int main(void)
 {
-    int num_jog, i;
-    char nome[50], posicao;
+    Pilha *p;
+    int valor;
+    int removidos, op, num;
     char escolha;
-    
 
-      do{
-            printf("=======================================================\n");
-            printf("#             Registro de jogadores                   #\n");
-            printf("=======================================================\n");
-            printf("Informe quantos jogadores pretende adicionar: ");
-            scanf("%d", &num_jog);
+    p = inicializar();
 
-        if(num_jog <= 0)
-        {
-                system("cls");
-                printf("=================================================\n");
-                printf("#                 AVISO!!!!                     #\n");
-                printf("=================================================\n");
-                printf("=            Quantidade inválida                =\n");
-                printf("=================================================\n");
-            continue;
-        }
-
-        if(*jogo == NULL && num_jog < 2)
-        {
-                system("cls");
-                printf("=================================================\n");
-                printf("#                 AVISO!!!!                     #\n");
-                printf("=================================================\n");
-                printf("= Para melhor experiencia do jogo é recomendado =\n");
-                printf("= registar pelo menos 2 jogadores inicialmente  =\n");
-                printf("=================================================\n");
-                printf("Precione 'Enter' para continuar.....\n");
-                getchar();
-                getchar();
-                system("cls");
-        }
-
-        do{
-            system("cls");
-            printf("=================================================\n");
-            printf("#   Onde pretende adicionar os jogadores?       #\n");
-            printf("=================================================\n");
-            printf("=  I- Inicio da lista                           =\n");
-            printf("=================================================\n");
-            printf("=  F- Final da lista                            =\n");
-            printf("=================================================\n");
-            scanf(" %c", &posicao);
-
-            if(posicao != 'I' && posicao != 'i' &&
-               posicao != 'F' && posicao != 'f')
-            {
-                printf("=================================================\n");
-                printf("#                 AVISO!!!!                     #\n");
-                printf("=================================================\n");
-                printf("=     Opcao invalida! Escolha I ou F.           =\n");
-                printf("=================================================\n");
-            }
-        }while(posicao != 'I' && posicao != 'i' &&
-                posicao != 'F' && posicao != 'f');
-        
-        for(i = 0; i < num_jog; i++)
-        {
-             printf("Informe o nome do jodador: ");
-             scanf(" %49[^\n]", nome);
-
-                if(posicao == 'I' || posicao == 'i')
-            {
-                *jogo = add_jogador(*jogo, nome);
-            }
-            else
-            {
-                *jogo = inserirFim(*jogo, nome);
-            }
-        }
-                system("cls");
-                printf("=======================================================\n");
-                printf("#                         Mensagem                    #\n");
-                printf("=======================================================\n");
-                printf("=           Jogadores cadastrados com sucesso         =\n");
-                printf("= Deseja continuar o registo ou voltar para o menu?   =\n");
-                printf("=======================================================\n");
-                printf("=  R - Regressar ao menu  =     C- Continuar          =\n");
-                printf("=======================================================\n");
-                scanf(" %c", &escolha);
-        }while(escolha == 'c'|| escolha == 'C');
-}
-
-int main()
-{
-    setlocale(LC_ALL, ".UTF8");
-
-    int sentido = 0, op, num_jog, num;
-    char *nome, escolha;
-    jogador *jogo = NULL;
-
+    if (p == NULL)
+    {
+        printf("Erro ao criar a pilha!\n");
+        return 1;
+    }
+   
     do
     {
         printf("=======================================\n");
-        printf("#            jogo do Bum              #\n");
+        printf("#   TESTAR FUNCIONALIDADES DA PILHA   #\n");
         printf("=======================================\n");
-        printf("= 1 - Registar jogadores              =\n");
+        printf("= 1 - Adicionar nº a pilha            =\n");
         printf("=======================================\n");
-        printf("= 2 - Listar jogadores registados     =\n");
+        printf("= 2 - Visualizar o status da pilha    =\n");
         printf("=======================================\n");
-        printf("= 3 - Iniciar jogo                    =\n");
+        printf("= 3 - Remover elementos               =\n");
         printf("=======================================\n");
-        printf("= 4 - Zerar jogo                      =\n");
+        printf("= 4 - Quebrar todos os pratos         =\n");
         printf("=======================================\n");
         printf("= 5 - Sair                            =\n");
         printf("=======================================\n");
@@ -128,15 +45,36 @@ int main()
     switch(op)
     {
         case 1:
-          caso1(&jogo);
+            printf("================================================\n");
+            printf("#      Adição de elementos a pilha             #\n");
+            printf("================================================\n");
+            printf("Informe quantos nº pretendes adicionar: ");
+            scanf("%d", &num);
+
+            while(num > 0){
+                printf("Informe os numero: ");
+                scanf("%d", &valor);
+
+                push(p, valor);
+                num --;
+            }
         break;
 
         case 2:
-            printf("=======================================================\n");
-            printf("#            Lista de jogadores registados            #\n");
-            printf("=======================================================\n");
+            printf("==============================================\n");
+            printf("#           Estado actual da pilha           #\n");
+            printf("==============================================\n");
             
-            mostrarFrente(jogo);
+            imprimir(p);
+            if (minimo(p, &valor))
+                printf("\nNovo minimo: %d\n", valor);
+            else
+                printf("\nsem minimo.\n");
+
+            if (maximo(p, &valor))
+                printf("Novo maximo: %d\n", valor);
+            else
+                printf("sem maximo.\n");
             do{
             printf("Precione 's' para regressar ao menu principal!!\n");
             scanf(" %c", &escolha);
@@ -156,44 +94,111 @@ int main()
 
 
         case 3:
-             if(jogo == NULL  || contar(jogo) < 2)
-             {
-                printf("=======================================================\n");
-                printf("#                        AVISO!!!!                    #\n");
-                printf("=======================================================\n");
-                printf("= Lamentamos, mas não podemos processeguir com o jogo =\n");
-                printf("= sem jogadores registados. É favor registar pelo     =\n");
-                printf("= menos 2 jogadores para continuar........            =\n");
-                printf("=======================================================\n");
-                printf("=     S - sair        =     R- Registar jogador       =\n");
-                printf("=======================================================\n");
-                scanf(" %c", &escolha);
+                printf("===================================================\n");
+                printf("#            Escolha o tipo de remoção            #\n");
+                printf("===================================================\n");
+                printf("= 1- Remover o elemento do topo da pilha          =\n");
+                printf("===================================================\n");
+                printf("= 2- Remover n elementos do topo da pilha         =\n");
+                printf("===================================================\n");
+                scanf(" %d", &op);
                 system("cls");
 
-                if(escolha == 'R' || escolha == 'r')
-                    caso1(&jogo);
-                break;
-             }
-                jogar(&jogo, num, &sentido);
-                system("cls");
+            switch(op){
+               
+case 1:
+    if (pop(p, &valor))
+    {
+        printf("=========================================================\n");
+        printf("#                 Mensagem de sucesso                  #\n");
+        printf("=========================================================\n");
+        printf("= Elemento do topo (%d) removido com sucesso!          =\n", valor);
+        printf("=========================================================\n");
+    }
+    else
+    {
+        printf("=========================================================\n");
+        printf("#                    AVISO!!!!                         #\n");
+        printf("=========================================================\n");
+        printf("= ERRO: Operacao invalida! A pilha esta vazia.         =\n");
+        printf("=========================================================\n");
+    }
+
+    printf("\nPrima Enter para voltar ao menu principal...");
+    getchar();
+    getchar();
+
+    system("cls");
+    break;
+
+
+                case 2:
+                    printf("=====================================================\n");
+                    printf("#       Remover n nº de elementor da pilha          #\n");
+                    printf("=====================================================\n");
+                    printf("Informe o numero de elementos da pilha que se irá remover: ");
+                    scanf("%d", &num);
+                    if (num <= 0){
+                         printf("=======================================\n");
+                         printf("#               AVISO!!!!             #\n");
+                         printf("=======================================\n");
+                         printf("=   Informe um número maior que zero  =\n");
+                         printf("=======================================\n");
+                    }else {
+
+                    removidos = pop_n(p, num);
+                    
+                    if (removidos < num)
+                    {
+                         printf("====================================================\n");
+                         printf("#                       AVISO!!!!                  #\n");
+                         printf("====================================================\n");
+                         printf("= ERRO: A pilha nao possui elementos suficientes!  =\n");
+                         printf("= Elementos existentes removidos: %d\n", removidos);
+                         printf("================================================\n");
+                    }
+                    else
+                    {
+                         printf("\n================================================\n");
+                         printf("#            Mensagem de sucesso              #\n");
+                         printf("================================================\n");
+                         printf("= Foram removidos %d elementos com sucesso!  =\n", removidos);
+                         printf("================================================\n");
+                    }
+                 }
+                    printf("Prima 'Enter' para voltar ao menu principal....");
+                    getchar();
+                    getchar();
+                    system("cls");
+                    break;
+            }
             break;
 
         case 4:
-            printf("================================================\n");
-            printf("#                 AVISO!!!!                    #\n");
-            printf("================================================\n");
-            printf("=         Esta operação não tem volta!!!       =\n");
-            printf("=  Se clicar em 'continuar' irá limpar o jogo  =\n");
-            printf("================================================\n");
-            printf("=        S - sair     =    c- Continuar        =\n");
-            printf("================================================\n");
+            printf("==========================================================\n");
+            printf("#                           AVISO!!!!                    #\n");
+            printf("==========================================================\n");
+            printf("=         Esta operação não tem volta!!!                 =\n");
+            printf("=  Se clicar em 'continuar' irá quebrar todos os pratos  =\n");
+            printf("==========================================================\n");
+            printf("=               S - sair     =    c- Continuar           =\n");
+            printf("==========================================================\n");
             scanf(" %c", &escolha);
         if(escolha == 'c' || escolha == 'C'){
-            jogo = limparLista(jogo);
+            destruir(p);
+            p = inicializar();
+
+
+        if (p == NULL)
+        {
+            printf("Erro ao reinicializar a pilha!\n");
+            return 1;
+        }
+        
             printf("================================================\n");
             printf("#               Mensagem de sucesso            #\n");
             printf("================================================\n");
-            printf("=    A lista do jogo foi zerada com sucesso    =\n");
+            printf("=        Pilha destruida com sucesso :)        =\n");
             printf("================================================\n");
             printf("Prima 'Enter' para voltar ao menu principal....");
             getchar();
@@ -218,7 +223,6 @@ int main()
     system("cls");
 }while(op != 5);
 
-    jogo = limparLista(jogo);
-
     return 0;
 }
+
